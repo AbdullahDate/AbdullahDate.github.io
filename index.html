@@ -3,403 +3,315 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Abdullah | Data Analyst Portfolio</title>
-
+<title>Abdullah Date | Data Analyst Portfolio</title>
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    scroll-behavior: smooth;
+:root {
+  --primary: #2563eb;
+  --dark: #172033;
+  --muted: #64748b;
+  --light: #f5f7fb;
+  --white: #ffffff;
 }
-
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
 body {
-    font-family: Arial, sans-serif;
-    background: #f8fafc;
-    color: #172033;
-    line-height: 1.7;
+  font-family: Arial, sans-serif;
+  background: var(--white);
+  color: var(--dark);
+  line-height: 1.7;
 }
-
-.container {
-    width: 90%;
-    max-width: 1100px;
-    margin: auto;
-}
-
+.container { width: min(1100px, 90%); margin: auto; }
 nav {
-    background: #ffffff;
-    border-bottom: 1px solid #e5eaf1;
-    padding: 18px 0;
-    position: sticky;
-    top: 0;
-    z-index: 100;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(255,255,255,.96);
+  border-bottom: 1px solid #e8edf4;
 }
-
-.nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
+.nav-inner {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
 }
-
-.logo {
-    font-size: 24px;
-    font-weight: bold;
-    color: #2563eb;
+.logo { font-size: 23px; font-weight: 800; color: var(--dark); }
+.logo span { color: var(--primary); }
+.nav-links { display: flex; gap: 23px; flex-wrap: wrap; }
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
 }
-
-nav a {
-    color: #475569;
-    text-decoration: none;
-    margin-left: 16px;
-    font-size: 14px;
-}
-
-nav a:hover {
-    color: #2563eb;
-}
-
+.nav-links a:hover { color: var(--primary); }
 .hero {
-    padding: 100px 0 80px;
+  background: var(--light);
+  padding: 100px 0;
 }
-
-.tag {
-    color: #2563eb;
-    font-weight: bold;
-    letter-spacing: 2px;
-    font-size: 13px;
+.hero-content { max-width: 760px; }
+.eyebrow {
+  color: var(--primary);
+  font-weight: 700;
+  letter-spacing: 1px;
+  font-size: 14px;
 }
-
-.hero h1 {
-    font-size: 52px;
-    line-height: 1.2;
-    margin: 18px 0;
-}
-
-.blue {
-    color: #2563eb;
-}
-
-.hero p {
-    color: #64748b;
-    max-width: 680px;
-    font-size: 18px;
-}
-
+h1 { font-size: clamp(38px, 6vw, 62px); line-height: 1.15; margin: 18px 0; }
+h1 span { color: var(--primary); }
+.hero p { color: var(--muted); font-size: 18px; max-width: 650px; }
+.buttons { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
 .btn {
-    display: inline-block;
-    margin-top: 25px;
-    background: #2563eb;
-    color: white;
-    text-decoration: none;
-    padding: 12px 24px;
-    border-radius: 7px;
+  display: inline-block;
+  padding: 12px 21px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  transition: .2s;
 }
-
-.btn2 {
-    background: white;
-    color: #2563eb;
-    border: 1px solid #2563eb;
-    margin-left: 8px;
-}
-
-section {
-    padding: 65px 0;
-}
-
-h2 {
-    font-size: 30px;
-    margin-bottom: 25px;
-}
-
-.sub {
-    color: #64748b;
-    margin-bottom: 25px;
-}
-
-.card {
-    background: white;
-    border: 1px solid #e5eaf1;
-    border-radius: 12px;
-    padding: 28px;
-    margin-bottom: 20px;
-}
-
-.card p {
-    color: #64748b;
-}
-
+.btn-primary { background: var(--primary); color: white; }
+.btn-primary:hover { background: #1d4ed8; }
+.btn-outline { border: 1px solid #cbd5e1; color: var(--dark); }
+.btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+section { padding: 78px 0; }
+.section-title { font-size: 30px; margin-bottom: 12px; }
+.section-subtitle { color: var(--muted); margin-bottom: 30px; }
+.about-text { max-width: 850px; color: var(--muted); }
 .skills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
-
 .skill {
-    background: #eff6ff;
-    color: #1d4ed8;
-    padding: 9px 16px;
-    border-radius: 7px;
-    font-size: 14px;
+  background: var(--light);
+  border: 1px solid #e5eaf2;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
 }
-
-.project {
-    border-left: 4px solid #2563eb;
+.project-card {
+  border: 1px solid #e5eaf2;
+  border-radius: 14px;
+  overflow: hidden;
+  background: white;
 }
-
-.project h3 {
-    font-size: 23px;
-    margin-bottom: 10px;
+.project-info { padding: 25px; }
+.project-info p { color: var(--muted); margin: 10px 0 18px; }
+.project-info h3 { font-size: 23px; }
+.project-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.project-tags span {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border-radius: 5px;
+  padding: 5px 10px;
+  font-size: 12px;
 }
-
-.project-info {
-    margin-top: 12px;
-}
-
 .gallery {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 22px;
-    margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  padding: 0 25px 25px;
 }
-
-.gallery-item {
-    background: #ffffff;
-    padding: 10px;
-    border: 1px solid #e5eaf1;
-    border-radius: 12px;
-    overflow: hidden;
+.gallery figure {
+  border: 1px solid #e5eaf2;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--light);
 }
-
-.gallery-item img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 8px;
+.gallery img {
+  width: 100%;
+  display: block;
+  height: auto;
 }
-
-.gallery-item p {
-    color: #334155;
-    font-weight: bold;
-    padding: 10px 3px 3px;
+.gallery figcaption {
+  padding: 12px;
+  font-size: 13px;
+  font-weight: 700;
 }
-
-.project-link {
-    display: inline-block;
-    margin-top: 25px;
-    color: #2563eb;
-    text-decoration: none;
-    font-weight: bold;
+.project-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 0 25px 25px;
 }
-
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+.info-box {
+  padding: 23px;
+  background: var(--light);
+  border: 1px solid #e5eaf2;
+  border-radius: 10px;
+}
+.info-box p { color: var(--muted); }
+.contact-links { display: flex; gap: 15px; flex-wrap: wrap; }
+.contact-links a { color: var(--primary); text-decoration: none; font-weight: 700; }
 footer {
-    text-align: center;
-    padding: 30px;
-    background: white;
-    border-top: 1px solid #e5eaf1;
-    color: #64748b;
+  background: var(--light);
+  padding: 25px 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
 }
-
-@media (max-width: 650px) {
-    .nav {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    nav a {
-        margin: 0 10px 0 0;
-        display: inline-block;
-    }
-
-    .hero {
-        padding: 65px 0 50px;
-    }
-
-    .hero h1 {
-        font-size: 38px;
-    }
-
-    section {
-        padding: 45px 0;
-    }
-
-    .gallery {
-        grid-template-columns: 1fr;
-    }
-
-    .btn2 {
-        margin-left: 0;
-    }
+@media(max-width:700px) {
+  .nav-inner { padding: 15px 0; align-items: flex-start; flex-direction: column; }
+  .nav-links { gap: 13px; }
+  .hero { padding: 70px 0; }
+  .gallery, .info-grid { grid-template-columns: 1fr; }
 }
 </style>
 </head>
-
 <body>
 
 <nav>
-<div class="container nav">
-    <div class="logo">Abdullah.</div>
-    <div>
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#education">Education</a>
-        <a href="#contact">Contact</a>
+  <div class="container nav-inner">
+    <div class="logo">Abdullah<span>.</span></div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
     </div>
-</div>
+  </div>
 </nav>
 
-<header class="hero container" id="home">
-    <span class="tag">DATA ANALYST PORTFOLIO</span>
-
-    <h1>
-        Hello, I'm <span class="blue">Abdullah</span><br>
-        Data Analyst
-    </h1>
-
+<header class="hero" id="home">
+  <div class="container hero-content">
+    <div class="eyebrow">DATA ANALYST PORTFOLIO</div>
+    <h1>Hello, I'm <span>Abdullah Date</span></h1>
     <p>
-        Engineering student passionate about transforming raw data
-        into meaningful insights through data analysis, visualization,
-        and interactive dashboards.
+      Engineering Student and Aspiring Data Analyst.
+      I transform raw data into meaningful insights through
+      data cleaning, analysis, modeling, and interactive dashboards.
     </p>
-
-    <a class="btn" href="#projects">View My Projects</a>
-    <a class="btn btn2" href="#contact">Contact Me</a>
+    <div class="buttons">
+      <a class="btn btn-primary" href="#projects">View My Projects</a>
+      <a class="btn btn-outline" href="#contact">Contact Me</a>
+    </div>
+  </div>
 </header>
 
 <section id="about">
-<div class="container">
-    <h2>About Me</h2>
-
-    <div class="card">
-        <p>
-            I am an Engineering student at Al-Azhar University,
-            specializing in Systems and Computer Engineering.
-            I focus on Data Analysis and Business Intelligence,
-            using analytical tools to clean, explore, and visualize
-            data to support better business decisions.
-        </p>
-    </div>
-</div>
+  <div class="container">
+    <h2 class="section-title">About Me</h2>
+    <p class="about-text">
+      I am an Engineering student at Al-Azhar University,
+      specializing in Systems and Computer Engineering.
+      I am passionate about Data Analysis and using data
+      to understand business performance and support
+      data-driven decisions. I have practical experience
+      building analytical reports and interactive dashboards
+      using Microsoft Excel and Power BI.
+    </p>
+  </div>
 </section>
 
-<section id="skills">
-<div class="container">
-    <h2>Technical Skills</h2>
-    <p class="sub">Tools and technologies I use in data analysis.</p>
-
-    <div class="card skills">
-        <span class="skill">Microsoft Excel</span>
-        <span class="skill">Power BI</span>
-        <span class="skill">Power Query</span>
-        <span class="skill">Power Pivot</span>
-        <span class="skill">Pivot Tables</span>
-        <span class="skill">DAX</span>
-        <span class="skill">Data Cleaning</span>
-        <span class="skill">Data Modeling</span>
-        <span class="skill">Data Visualization</span>
+<section id="skills" style="background:#f8fafc;">
+  <div class="container">
+    <h2 class="section-title">Technical Skills</h2>
+    <p class="section-subtitle">Tools and technologies used in my projects.</p>
+    <div class="skills">
+      <span class="skill">Microsoft Excel</span>
+      <span class="skill">Power BI</span>
+      <span class="skill">Power Query</span>
+      <span class="skill">Power Pivot</span>
+      <span class="skill">Pivot Tables</span>
+      <span class="skill">DAX</span>
+      <span class="skill">Data Cleaning</span>
+      <span class="skill">Data Transformation</span>
+      <span class="skill">Data Modeling</span>
+      <span class="skill">Data Visualization</span>
+      <span class="skill">Business Analysis</span>
     </div>
-</div>
+  </div>
 </section>
 
 <section id="projects">
-<div class="container">
-    <h2>Featured Project</h2>
+  <div class="container">
+    <h2 class="section-title">Featured Project</h2>
+    <p class="section-subtitle">A practical data analysis project.</p>
 
-    <div class="card project">
+    <div class="project-card">
+      <div class="project-info">
         <h3>Olist E-Commerce Analysis</h3>
-
         <p>
-            An end-to-end e-commerce data analysis project exploring
-            sales performance, customer behavior, product and seller
-            performance, delivery trends, and customer satisfaction.
+          An end-to-end e-commerce data analysis project
+          exploring sales performance, customer behavior,
+          product and seller performance, delivery operations,
+          and customer satisfaction.
         </p>
-
-        <p class="project-info">
-            <strong>Tools:</strong>
-            Excel, Power Query, Power Pivot, Pivot Tables,
-            Power BI, and DAX.
-        </p>
-
-        <h3 style="margin-top:35px;">Project Dashboards</h3>
-
-        <p>
-            Four dashboard pages developed to analyze different
-            aspects of the Olist e-commerce business.
-        </p>
-
-        <div class="gallery">
-
-            <div class="gallery-item">
-                <img src="./Olist_Dashboard_2_HD~2.jpg"
-                     alt="Sales Overview Dashboard">
-                <p>01 — Sales Overview</p>
-            </div>
-
-            <div class="gallery-item">
-                <img src="./Olist_Dashboard_1_HD~2.jpg"
-                     alt="Delivery and Customer Satisfaction Dashboard">
-                <p>02 — Delivery & Customer Satisfaction</p>
-            </div>
-
-            <div class="gallery-item">
-                <img src="./Olist_Dashboard_3_HD-1~2.jpg"
-                     alt="Products and Sellers Dashboard">
-                <p>03 — Products & Sellers Performance</p>
-            </div>
-
-            <div class="gallery-item">
-                <img src="./Olist_Dashboard_4_HD-1~2.jpg"
-                     alt="Olist Dashboard Four">
-                <p>04 — Customer Analysis</p>
-            </div>
-
+        <div class="project-tags">
+          <span>Excel</span><span>Power Query</span>
+          <span>Power Pivot</span><span>Pivot Tables</span>
+          <span>Power BI</span><span>DAX</span>
         </div>
+      </div>
 
-        <a class="project-link"
-           href="https://github.com/AbdullahDate"
-           target="_blank">
-           View GitHub Profile →
+      <div class="gallery">
+        <figure>
+          <img src="Olist_Dashboard_2_HD~2.jpg" alt="Sales Overview Dashboard">
+          <figcaption>01 — Sales Overview</figcaption>
+        </figure>
+        <figure>
+          <img src="Olist_Dashboard_4_HD-1~2.jpg" alt="Customer Analysis Dashboard">
+          <figcaption>02 — Customer Analysis</figcaption>
+        </figure>
+        <figure>
+          <img src="Olist_Dashboard_3_HD-1~2.jpg" alt="Products and Sellers Dashboard">
+          <figcaption>03 — Products & Sellers Performance</figcaption>
+        </figure>
+        <figure>
+          <img src="Olist_Dashboard_1_HD~2.jpg" alt="Delivery and Customer Satisfaction Dashboard">
+          <figcaption>04 — Delivery & Customer Satisfaction</figcaption>
+        </figure>
+      </div>
+
+      <div class="project-actions">
+        <a class="btn btn-primary"
+           href="https://drive.google.com/uc?export=download&id=19wHrC5rZT6HcbQ0C9M6NMogTx-uyYj2l"
+           target="_blank" rel="noopener">
+          Download Power BI Project (.pbix)
         </a>
+        <a class="btn btn-outline"
+           href="https://github.com/AbdullahDate/AbdullahDate.github.io"
+           target="_blank" rel="noopener">
+          View on GitHub
+        </a>
+      </div>
     </div>
-</div>
+  </div>
 </section>
 
-<section id="education">
-<div class="container">
-    <h2>Education</h2>
-
-    <div class="card">
-        <h3>Al-Azhar University</h3>
-        <p>Faculty of Engineering</p>
-        <p>Systems and Computer Engineering</p>
+<section id="education" style="background:#f8fafc;">
+  <div class="container">
+    <h2 class="section-title">Education</h2>
+    <div class="info-box">
+      <h3>Al-Azhar University</h3>
+      <p>Faculty of Engineering</p>
+      <p>Systems and Computer Engineering</p>
     </div>
-</div>
+  </div>
 </section>
 
 <section id="contact">
-<div class="container">
-    <h2>Contact</h2>
-
-    <div class="card">
-        <p>
-            Interested in data analysis opportunities
-            and professional collaboration.
-        </p>
-
-        <a class="btn"
-           href="https://github.com/AbdullahDate"
-           target="_blank">
-           GitHub Profile
-        </a>
+  <div class="container">
+    <h2 class="section-title">Contact</h2>
+    <p class="section-subtitle">
+      Feel free to explore my work and connect with me.
+    </p>
+    <div class="contact-links">
+      <a href="https://github.com/AbdullahDate" target="_blank">GitHub Profile</a>
+      <a href="https://www.linkedin.com/" target="_blank">LinkedIn</a>
     </div>
-</div>
+  </div>
 </section>
 
 <footer>
-    <p>© 2026 Abdullah. All Rights Reserved.</p>
-    <p>Data Analyst Portfolio</p>
+  © 2026 Abdullah Date. All rights reserved.
 </footer>
 
 </body>
